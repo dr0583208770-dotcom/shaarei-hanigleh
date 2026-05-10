@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>שערי הנגלה | מתיבתא ב׳2 ת״ת חב״ד נתניה</title>
+  <meta name="description" content="שערי הנגלה - פרויקט ספר מודפס בהכנה, אתר להתרשמות, תרומות והנצחות." />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --bg:#f6efe3; --paper:#fffdf8; --ink:#1b1712; --muted:#766a5e;
+      --line:#e5d8c7; --dark:#1b1712; --gold:#996016; --gold2:#c99b45;
+      --soft:#fff2d8; --shadow:0 22px 55px rgba(0,0,0,.16);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:Arial,"Noto Sans Hebrew",sans-serif; color:var(--ink);
+      background:radial-gradient(circle at top left,rgba(201,155,69,.22),transparent 35%),linear-gradient(180deg,#fff8eb,#fff 42%,var(--bg));
+    }
+    a{color:inherit}
+    .wrap{max-width:1200px;margin:auto;padding:0 22px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900}
+    .logo{width:48px;height:48px;border-radius:18px;background:var(--dark);color:white;display:grid;place-items:center;font-size:24px;box-shadow:0 12px 25px rgba(0,0,0,.18)}
+    .btn{border:1px solid var(--dark);background:var(--dark);color:white;text-decoration:none;border-radius:16px;padding:11px 18px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;font-size:15px;box-shadow:0 8px 18px rgba(0,0,0,.08)}
+    .btn.secondary{background:#fff;color:var(--dark);border-color:#d8cdbd}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:36px 0 50px}
+    .tag{display:inline-flex;background:var(--soft);color:#854d0e;border-radius:999px;padding:10px 16px;font-weight:900;margin-bottom:18px}
+    h1{margin:0 0 20px;font-size:clamp(48px,7vw,84px);line-height:.94;letter-spacing:-1px}
+    .lead{font-size:clamp(19px,2.05vw,25px);color:var(--muted);line-height:1.55;margin:0 0 28px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px}
+    .cover-card{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:34px;padding:22px;box-shadow:var(--shadow)}
+    .cover-img{width:100%;max-height:620px;object-fit:contain;border-radius:24px;display:block;background:#f5efe6}
+    .cover-fallback{aspect-ratio:3/4;border-radius:24px;background:linear-gradient(135deg,#1b1712,#43372d,#9a5a16);color:white;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:38px 20px}
+    .cover-fallback .small{color:#ffe0a0;letter-spacing:4px}
+    .cover-fallback .title{font-size:58px;font-weight:900;line-height:1.05}
+    .cards{background:#fff;border-block:1px solid var(--line);padding:36px 0}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .info{border:1px solid var(--line);border-radius:26px;padding:25px;background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.04)}
+    .info h3{margin:0 0 9px;font-size:23px}
+    .info p{margin:0;color:var(--muted);line-height:1.6}
+    section.block{padding:48px 0}
+    .section-title{font-size:35px;margin:0 0 8px}
+    .muted{color:#766a5e;line-height:1.6;margin:0 0 24px}
+    .system-word{background:white;border:1px solid var(--line);border-radius:30px;padding:30px;box-shadow:0 10px 24px rgba(0,0,0,.06)}
+    .system-word p{font-size:19px;line-height:1.85;margin:0;color:#3f372f}
+    .book-panel{background:#fff;border:1px solid var(--line);border-radius:32px;overflow:hidden;box-shadow:var(--shadow)}
+    .book-head{padding:22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:center}
+    .book-head h2{margin:0 0 7px;font-size:32px}
+    .book-stage{background:linear-gradient(90deg,rgba(0,0,0,.08),transparent 9%,transparent 91%,rgba(0,0,0,.08)),radial-gradient(circle at center,#efe3d0,#d8c4a8);padding:26px;min-height:680px;display:flex;justify-content:center;align-items:center;user-select:none;overflow:hidden}
+    .book{width:min(1080px,100%);min-height:640px;display:grid;grid-template-columns:1fr 1fr;gap:0;perspective:1800px;cursor:grab;position:relative;filter:drop-shadow(0 25px 35px rgba(0,0,0,.25))}
+    .book.dragging{cursor:grabbing}
+    .page{background:var(--paper);min-height:640px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid #d8cdbd}
+    .page.left{border-radius:0 18px 18px 0;box-shadow:inset -16px 0 28px rgba(0,0,0,.10);transform-origin:left center}
+    .page.right{border-radius:18px 0 0 18px;box-shadow:inset 16px 0 28px rgba(0,0,0,.10);transform-origin:right center}
+    .page canvas{width:100%;height:auto;display:block;background:white}
+    .page-number{position:absolute;bottom:8px;color:#8a7c70;font-size:13px;background:rgba(255,255,255,.75);border-radius:999px;padding:3px 9px}
+    .spine{position:absolute;top:0;bottom:0;left:50%;width:24px;transform:translateX(-50%);background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(255,255,255,.4),rgba(0,0,0,.12));pointer-events:none;z-index:5;opacity:.72}
+    .flip-hint{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:rgba(27,23,18,.82);color:white;padding:8px 14px;border-radius:999px;font-size:13px;z-index:7}
+    .controls{padding:18px 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;background:#fffaf2}
+    .page-input{width:90px;border:1px solid #d8cdbd;border-radius:14px;padding:10px 12px;text-align:center;font-weight:900}
+    .progress{flex:1;min-width:210px;height:10px;background:#eadccb;border-radius:999px;overflow:hidden}
+    .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px}
+    .donation-contact{background:linear-gradient(135deg,#fff7ed,#ffffff);border:1px solid var(--line);border-radius:32px;padding:34px 24px;text-align:center;margin-bottom:28px;box-shadow:0 12px 30px rgba(0,0,0,.07)}
+    .donation-contact h2{margin:0 0 10px;font-size:32px}
+    .donation-contact p{margin:0 0 18px;color:var(--muted);font-size:20px;line-height:1.65}
+    .donation-phone{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:999px;background:var(--dark);color:white;text-decoration:none;font-weight:900;font-size:20px;direction:ltr}
+    .final{background:var(--dark);color:white;border-radius:32px;padding:42px 24px;text-align:center;margin-bottom:46px;box-shadow:var(--shadow)}
+    .final p{color:#eee4d8;font-size:19px;line-height:1.65}
+    footer{text-align:center;color:#817569;border-top:1px solid var(--line);padding:24px;font-size:14px}
+    @media(max-width:900px){
+      header,.book-head{flex-direction:column;align-items:flex-start}
+      .hero,.grid3{grid-template-columns:1fr}
+      .book-stage{padding:12px;min-height:520px}
+      .book{grid-template-columns:1fr;min-height:520px}
+      .page.left{display:none}
+      .page.right{border-radius:18px;min-height:520px}
+      .spine{display:none}
+      .flip-hint{position:static;transform:none;margin-bottom:10px;text-align:center}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">📖</div>
+        <div>
+          <div>שערי הנגלה</div>
+          <div style="font-weight:400;color:#776c60;font-size:14px">ספר להדפסה · אתר התרשמות ותרומות</div>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn secondary" href="#bookReader">צפייה בספר</a>
+        <a class="btn" href="#donations">תרומות והנצחות</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="tag">מתיבתא ב׳2 · ת״ת חב״ד נתניה</div>
+        <h1>שערי הנגלה</h1>
+        <p class="lead">
+          פרויקט ספר תורני מודפס בהכנה, המרכז את פירות הלימוד והעמל של תלמידי מתיבתא ב׳2.
+          האתר נועד להתרשמות מן הספר ולשותפות בהדפסתו.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#bookReader">התרשמות מהספר</a>
+          <a class="btn secondary" href="#systemWord">דבר המערכת</a>
+          <a class="btn secondary" href="shaarei-hanigleh.pdf" target="_blank">פתיחת PDF</a>
+          <a class="btn secondary" href="shaarei-hanigleh.epub" download>הורדת EPUB</a>
+        </div>
+      </div>
+      <div class="cover-card"><img class="cover-img" src="cover.jpg" alt="שער הספר שערי הנגלה"></div>
+    </section>
+  </div>
+
+  <section class="cards">
+    <div class="wrap grid3">
+      <div class="info"><h3>מטרת הפרויקט</h3><p>הוצאת ספר מודפס ומכובד לתלמידי מתיבתא ב׳2.</p></div>
+      <div class="info"><h3>תוכן הספר</h3><p>סיכומי סוגיות, ביאורים וחידושי תלמידים בלימוד הנגלה.</p></div>
+      <div class="info"><h3>האתר</h3><p>מיועד להתרשמות, שותפות, תרומות והנצחות להדפסת הספר.</p></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="block" id="systemWord">
+      <h2 class="section-title">דבר המערכת</h2>
+      <div class="system-word">
+        <p>
+          בשבח והודיה לה׳ יתברך, אנו מציגים את פרויקט <strong>“שערי הנגלה”</strong>.<br>
+          הספר עתיד לצאת לאור ולהיות מודפס בפועל כספר מכובד לתלמידי מתיבתא ב׳2.<br>
+          האתר שלפניכם נועד בשלב זה להתרשמות מן התוכן, מן הרעיון ומאופי הפרויקט.<br>
+          כאן ניתן לקבל הצצה לספר, להכיר את פירות הלימוד ולהתרשם מעמל התלמידים.<br>
+          האתר משמש גם כמרכז לפניות בנושא הנצחות, שותפות ותרומות להדפסת הספר.<br>
+          זכות גדולה להיות שותפים בהוצאת דברי תורה לאור ובהגדלת לימוד הנגלה.<br>
+          יהי רצון שייפתחו עוד שערים רבים של תורה, עיון והעמקה.
+        </p>
+      </div>
+    </section>
+
+    <section class="block" id="bookReader">
+      <div class="book-panel">
+        <div class="book-head">
+          <div>
+            <h2>התרשמות מן הספר</h2>
+            <p class="muted" style="margin:0">תצוגת ספר לדפדוף. קדימה: גרירה מימין לשמאל · אחורה: גרירה משמאל לימין.</p>
+          </div>
+          <div class="actions">
+            <button class="btn secondary" onclick="zoomOut()">הקטן</button>
+            <button class="btn secondary" onclick="zoomIn()">הגדל</button>
+            <a class="btn" href="shaarei-hanigleh.pdf" target="_blank">פתח PDF</a>
+            <a class="btn secondary" href="shaarei-hanigleh.pdf" download>הורדת PDF</a>
+          </div>
+        </div>
+        <div class="book-stage">
+          <div id="book" class="book">
+            <div class="flip-hint">קדימה: גרירה מימין לשמאל · אחורה: גרירה משמאל לימין</div>
+            <div class="page right" id="rightPage"><canvas id="rightCanvas"></canvas><div class="page-number" id="rightNumber"></div></div>
+            <div class="page left" id="leftPage"><canvas id="leftCanvas"></canvas><div class="page-number" id="leftNumber"></div></div>
+            <div class="spine"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="actions">
+            <button class="btn secondary" onclick="prevSpread()">אחורה</button>
+            <button class="btn" onclick="nextSpread()">קדימה</button>
+          </div>
+          <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+          <div class="actions">
+            <span id="pageInfo" class="muted" style="margin:0">עמוד 0 מתוך 0</span>
+            <input class="page-input" id="pageInput" type="number" min="1" value="1" onchange="goToPageFromInput()">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="donation-contact" id="donations">
+      <h2>להנצחות ותרומות</h2>
+      <p>להנצחות, שותפות ותרומות להדפסת הספר — צרו קשר עם</p>
+      <a class="donation-phone" href="tel:0500000000">050-000-0000</a>
+    </section>
+
+    <section class="final">
+      <h2>שותפים בהוצאת דברי תורה לאור</h2>
+      <p>האתר נועד להתרשמות בלבד ולפתיחת אפשרות לשותפות בהדפסת הספר בפועל.</p>
+      <a class="btn secondary" href="#donations">לתרומות והנצחות</a>
+    </section>
+  </div>
+
+  <footer>© שערי הנגלה · מתיבתא ב׳2 · ת״ת חב״ד נתניה</footer>
+
+<script>
+if(window.pdfjsLib){
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+let pdfDoc = null;
+let totalPages = 0;
+let currentRightPage = 1;
+let zoom = 1.15;
+let isRendering = false;
+let dragStartX = null;
+
+async function loadPdf(){
+  if(!window.pdfjsLib) return;
+  const loadingTask = pdfjsLib.getDocument("shaarei-hanigleh.pdf");
+  pdfDoc = await loadingTask.promise;
+  totalPages = pdfDoc.numPages;
+  await renderSpread();
+}
+async function renderSpread(){
+  if(!pdfDoc || isRendering) return;
+  isRendering = true;
+  const rightPageNum = currentRightPage;
+  const leftPageNum = currentRightPage + 1;
+  await renderPdfPage(rightPageNum, "rightCanvas", "rightNumber");
+  if(leftPageNum <= totalPages){
+    document.getElementById("leftPage").style.visibility = "visible";
+    await renderPdfPage(leftPageNum, "leftCanvas", "leftNumber");
+  }else{
+    document.getElementById("leftPage").style.visibility = "hidden";
+    document.getElementById("leftNumber").textContent = "";
+  }
+  updateControls();
+  isRendering = false;
+}
+async function renderPdfPage(pageNum, canvasId, numberId){
+  const page = await pdfDoc.getPage(pageNum);
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext("2d");
+  const stage = document.querySelector(".book-stage");
+  const isMobile = window.innerWidth <= 900;
+  const maxWidth = isMobile ? stage.clientWidth - 40 : (stage.clientWidth - 80) / 2;
+  const viewport1 = page.getViewport({scale:1});
+  const scale = Math.min(maxWidth / viewport1.width, 1.65) * zoom;
+  const viewport = page.getViewport({scale});
+  canvas.width = viewport.width;
+  canvas.height = viewport.height;
+  await page.render({canvasContext:ctx, viewport}).promise;
+  document.getElementById(numberId).textContent = "עמ׳ " + pageNum;
+}
+function nextSpread(){
+  if(!pdfDoc) return;
+  if(currentRightPage + 2 <= totalPages){
+    currentRightPage += 2;
+    animateBook("next");
+    renderSpread();
+  }
+}
+function prevSpread(){
+  if(!pdfDoc) return;
+  if(currentRightPage - 2 >= 1){
+    currentRightPage -= 2;
+    animateBook("prev");
+    renderSpread();
+  }
+}
+function goToPage(page){
+  if(!pdfDoc) return;
+  let p = parseInt(page,10);
+  if(!p || p < 1) p = 1;
+  if(p > totalPages) p = totalPages;
+  currentRightPage = p % 2 === 0 ? p - 1 : p;
+  renderSpread();
+}
+function goToPageFromInput(){ goToPage(document.getElementById("pageInput").value); }
+function zoomIn(){ zoom = Math.min(zoom + .12, 1.8); renderSpread(); }
+function zoomOut(){ zoom = Math.max(zoom - .12, .75); renderSpread(); }
+function updateControls(){
+  document.getElementById("pageInfo").textContent = totalPages ? `עמודים ${currentRightPage}-${Math.min(currentRightPage+1,totalPages)} מתוך ${totalPages}` : "עמוד 0 מתוך 0";
+  document.getElementById("pageInput").value = currentRightPage || 1;
+  const pct = totalPages ? Math.min(100, (currentRightPage / totalPages) * 100) : 0;
+  document.getElementById("progressBar").style.width = pct + "%";
+}
+function animateBook(dir){
+  const book = document.getElementById("book");
+  book.style.transition = "transform .22s ease";
+  book.style.transform = dir === "next" ? "translateX(-12px) rotateY(-2deg)" : "translateX(12px) rotateY(2deg)";
+  setTimeout(()=>{book.style.transform="";},230);
+}
+const bookEl = document.getElementById("book");
+bookEl.addEventListener("mousedown", e=>{ dragStartX = e.clientX; bookEl.classList.add("dragging"); });
+window.addEventListener("mouseup", e=>{
+  if(dragStartX === null) return;
+  const dx = e.clientX - dragStartX;
+  bookEl.classList.remove("dragging");
+  dragStartX = null;
+  if(Math.abs(dx) < 60) return;
+  if(dx < 0) nextSpread();
+  else prevSpread();
+});
+bookEl.addEventListener("touchstart", e=>{ dragStartX = e.touches[0].clientX; },{passive:true});
+bookEl.addEventListener("touchend", e=>{
+  if(dragStartX === null) return;
+  const dx = e.changedTouches[0].clientX - dragStartX;
+  dragStartX = null;
+  if(Math.abs(dx) < 50) return;
+  if(dx < 0) nextSpread();
+  else prevSpread();
+},{passive:true});
+window.addEventListener("keydown", e=>{
+  if(e.key === "ArrowLeft") nextSpread();
+  if(e.key === "ArrowRight") prevSpread();
+});
+window.addEventListener("resize", ()=>{ if(pdfDoc) renderSpread(); });
+loadPdf();
+</script>
+</body>
+</html>
